@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 //! M402B Effects Equalizer (1970|3) signal path, free of any plugin framework (the Audio Tap and the XTM use this alone).
 //!
 //! From the module's own papers (MODULES.FILTERS.M402B-Effects-Equalizer): the panel on the layout drawing

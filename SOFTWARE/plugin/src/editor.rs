@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 //! The M402B front panel after the layout drawing B 402-04-005 (Nov 1971): HF, PRES and LF top to bottom, the LF CUT
 //! key and its lamp at the foot, laid out as the M462B plugin lays its bands (176 units across × 620 down, the
 //! panel's 41 × 144.5 mm): each band's frequency bar knob on the left (on the module it is the outer ring of the
