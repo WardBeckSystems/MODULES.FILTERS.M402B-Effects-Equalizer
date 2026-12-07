@@ -6,7 +6,7 @@
 #       wbs-m402b = { ..., default-features = false }
 [package]
 name = "wbs-m402b"
-version = "2.4.0"
+version = "2.5.0"
 edition = "2021"
 license = "LicenseRef-Ward-Beck"
 description = "Ward-Beck M402B Effects Equalizer"
