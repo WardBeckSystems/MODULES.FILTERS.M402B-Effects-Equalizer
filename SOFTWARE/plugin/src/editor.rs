@@ -1,16 +1,17 @@
 // Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 //! The M402B front panel after the layout drawing B 402-04-005 (Nov 1971): HF, PRES and LF top to bottom, the LF CUT
 //! key and its lamp at the foot, laid out as the M462B plugin lays its bands (176 units across × 620 down, the
-//! panel's 41 × 144.5 mm): each band's frequency bar knob on the left (on the module it is the outer ring of the
-//! concentric switch), its gain switch on the right, the legends as the drawing prints them ("+ 0 −": boost to the
-//! left of 0, cut to the right).
+//! panel's 41 × 144.5 mm), after the 400-series style guide (2026-12-07): PRES and LF each a concentric switch, the
+//! frequency the winged outer ring (its legends small round the bottom arc), the gain the small knob on it; HF the
+//! gain alone. The gain dial as the drawing prints it: 0 at the bottom, "+ 0 −" (boost up the left to 10 at −30°,
+//! cut up the right to 15 at +30°).
 
 use crate::plugin::Params402B;
 use nih_plug::prelude::*;
 use std::sync::Arc;
 use wbs_panel::egui::{self, Frame};
 use wbs_panel::nih_plug_egui::{create_egui_editor, EguiState};
-use wbs_panel::{ink, Button, Cap, Face, Led, Size};
+use wbs_panel::{ink, Button, Cap, Dial, Face, Led, Size};
 
 const W: f32 = 176.0;
 const LEN: f32 = 620.0;
@@ -44,31 +45,44 @@ pub const PRES: [&str; 11] = ["10", "8", "6", "4", "2", "0", "2", "4", "6", "8",
 pub const PRES_F: [&str; 5] = ["5k", "3.4", "2.5", "1.4", ".7"];
 pub const LF_F: [&str; 5] = ["250", "150", "100", "70", "OFF"];
 
+/// gain: 10 up the left at −30°, 0 at the bottom, 15 up the right at +30°; frequency: the bottom arc, 22.5° a step
+const GAIN_ARC: (f32, f32) = (-30.0, -330.0);
+const FREQ_ARC: (f32, f32) = (-135.0, -225.0);
+/// the gain legends at 1.5 of the ring's radius (Large: 29), the frequencies a line further out between them
+const GAIN_R: f32 = 43.5;
+const FREQ_R: f32 = 60.0;
+
+/// a gain scale with "+ 0 −": the signs a third of a step either side of 0
+fn with_signs(l: &'static [&'static str; 11]) -> Vec<(f32, &'static str)> {
+    let mut v = eleven(l).to_vec();
+    v.push((0.5 - 0.036, "+"));
+    v.push((0.5 + 0.036, "−"));
+    v
+}
+
 fn draw(ui: &mut egui::Ui, f: &Face, s: &ParamSetter, p: &Params402B) {
     let at = |a: f32, d: f32| f.at(a, d);
     let text = |ui: &egui::Ui, a: f32, d: f32, t: &str, size: f32| {
         let (x, y) = at(a, d);
         f.text(ui.painter(), x, y, t, size, ink::LABEL)
     };
+    let gain = Dial { arc: GAIN_ARC, legend_r: Some(GAIN_R), ..Dial::default() };
+    let ring = Dial { arc: FREQ_ARC, wing: true, legend_r: Some(FREQ_R), small: true, ..Dial::default() };
+    let on_ring = Dial { on_ring: true, ..gain };
 
     text(ui, 88.0, 50.0, "HF", 12.0);
     let (x, y) = at(88.0, 112.0);
-    f.knob(ui, s, &p.hf, x, y, Size::Large, Cap::Black, &eleven(&HF_LF), 11);
-    text(ui, 88.0, 162.0, "+ 0 −", 9.0);
+    f.dial(ui, s, &p.hf, x, y, Size::Small, Cap::Black, &with_signs(&HF_LF), 11, gain);
 
     text(ui, 88.0, 200.0, "PRES", 12.0);
-    let (x, y) = at(44.0, 262.0);
-    f.knob(ui, s, &p.pres_f, x, y, Size::Small, Cap::Black, &five(&PRES_F), 5);
-    let (x, y) = at(126.0, 262.0);
-    f.knob(ui, s, &p.pres, x, y, Size::Large, Cap::Black, &eleven(&PRES), 11);
-    text(ui, 44.0, 304.0, "kHz", 8.5);
+    let (x, y) = at(88.0, 262.0);
+    f.dial(ui, s, &p.pres_f, x, y, Size::Large, Cap::Black, &five(&PRES_F), 0, ring);
+    f.dial(ui, s, &p.pres, x, y, Size::Large, Cap::Black, &with_signs(&PRES), 11, on_ring);
 
     text(ui, 88.0, 350.0, "LF", 12.0);
-    let (x, y) = at(44.0, 412.0);
-    f.knob(ui, s, &p.lf_f, x, y, Size::Small, Cap::Black, &five(&LF_F), 5);
-    let (x, y) = at(126.0, 412.0);
-    f.knob(ui, s, &p.lf, x, y, Size::Large, Cap::Black, &eleven(&HF_LF), 11);
-    text(ui, 44.0, 454.0, "Hz", 8.5);
+    let (x, y) = at(88.0, 412.0);
+    f.dial(ui, s, &p.lf_f, x, y, Size::Large, Cap::Black, &five(&LF_F), 0, ring);
+    f.dial(ui, s, &p.lf, x, y, Size::Large, Cap::Black, &with_signs(&HF_LF), 11, on_ring);
 
     text(ui, 88.0, 505.0, "LF CUT", 10.0);
     let (x, y) = at(54.0, 540.0);
