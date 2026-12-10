@@ -1,5 +1,7 @@
 # M402B Effects Equalizer: plugin
 
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+
 The Ward-Beck M402B Effects Equalizer (1970|3) as a **VST3 / CLAP plugin** with its front panel, as the DSP the
 **Ward-Beck Audio Tap** runs as an insert, and (through Ward-Beck-Plugin-Core `web-dsp`) as WebAssembly in the
 XTM's FILTERS rack.
