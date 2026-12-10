@@ -128,4 +128,4 @@ beside an M404. The insert chain's on / off switches the whole module in or out.
 - **A click when a switch moves.** The settings are not smoothed: each step changes the filter at the next block,
   as a switch does. Move switches between phrases, or automate them in silence.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: i@like.audio
