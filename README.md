@@ -2,6 +2,8 @@
 
 Ward-Beck Systems M402B, 1970|3. Wiki page: [M402B on WBSps.ca](https://wardbecksystems.github.io/WBSps.ca/WBSps.ca/Github.WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/)
 
+**Plugin (VST3 / CLAP / standalone):** [manual](SOFTWARE/plugin/MANUAL.md), with the panel and every control explained · [download and build](SOFTWARE/plugin/README.md)
+
 | Folder | What is in it | Files |
 |---|---|---|
 | [SCHEMATICS/](SCHEMATICS/) | electrical drawings: schematics, functional diagrams, component layouts, wiring | 29 |
