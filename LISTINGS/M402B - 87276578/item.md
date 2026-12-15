@@ -13,4 +13,4 @@ _Ward Beck M402B_
 
 Ward Beck M402B module. Bought this module but never used it and didn’t have it cleaned and gone over.  I was hoping to collect enough modules for an 8 channel mixer with summing but am doing less recording so I’m letting a few of these gems go. Will need to be racked.
 
-![M402B - Effects Equalizer - 87276578 - 01.jpg](<M402B - Effects Equalizer - 87276578 - 01.jpg>)
+![M402B - Effects Equalizer - 87276578 - 01.jpg](<87276578 - 01.jpg>)

@@ -38,7 +38,7 @@ And 1 m648 wbs power supply
 Neve, api, neumann, Electrodyne,
 Quad eight , langevin, sphere
 
-![M402B+M402C+M441 - Effects Equalizer - 40436551 - 01.jpg](<M402B+M402C+M441 - Effects Equalizer - 40436551 - 01.jpg>)
-![M402B+M402C+M441 - Effects Equalizer - 40436551 - 02.jpg](<M402B+M402C+M441 - Effects Equalizer - 40436551 - 02.jpg>)
-![M402B+M402C+M441 - Effects Equalizer - 40436551 - 03.jpg](<M402B+M402C+M441 - Effects Equalizer - 40436551 - 03.jpg>)
-![M402B+M402C+M441 - Effects Equalizer - 40436551 - 04.jpg](<M402B+M402C+M441 - Effects Equalizer - 40436551 - 04.jpg>)
+![M402B+M402C+M441 - Effects Equalizer - 40436551 - 01.jpg](<40436551 - 01.jpg>)
+![M402B+M402C+M441 - Effects Equalizer - 40436551 - 02.jpg](<40436551 - 02.jpg>)
+![M402B+M402C+M441 - Effects Equalizer - 40436551 - 03.jpg](<40436551 - 03.jpg>)
+![M402B+M402C+M441 - Effects Equalizer - 40436551 - 04.jpg](<40436551 - 04.jpg>)

@@ -18,4 +18,4 @@ These are so rare there are none on Ebay or reverb right now - they only come up
 
 Buyer pays all import charges if that applies
 
-![M402B - Effects Equalizer - 57143311 - 01.jpg](<M402B - Effects Equalizer - 57143311 - 01.jpg>)
+![M402B - Effects Equalizer - 57143311 - 01.jpg](<57143311 - 01.jpg>)
