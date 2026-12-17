@@ -97,6 +97,55 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 </tbody>
 </table>
+<!-- rumblings: tools/factory_rumblings.py --><h2 id="rumblings">Rumblings from the factory</h2><p><em>The Beck family answered the archive's questions. <a href="RUMBLINGS.md">RUMBLINGS.md</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Oral-History.html">Oral History</a></em></p><h4>So many equalizers</h4>
+<p><strong>Asked:</strong> What drove WBS to make so many different EQs?</p>
+<blockquote>
+<p>The customer, of course.</p>
+</blockquote><h4>Selected parts</h4>
+<p><strong>Asked:</strong> Were components tested for tolerance? Were there bad batches?</p>
+<blockquote>
+<p>Some components were specially chosen, especially in the pre-amp sections: capacitors and transistors for noise and tolerance were tested before going into a module. The stock room had special boxes of pre-tested transistors, capacitors and transformers held to a tighter tolerance.</p>
+</blockquote><details><summary>About the whole factory (10)</summary><h4>What a channel cost</h4>
+<p><strong>Asked:</strong> Is there an original cost breakdown sheet per module?</p>
+<blockquote>
+<p>No, pretty much everything was custom ordered, but think in 1970|3 dollars: roughly $3000 per channel.</p>
+</blockquote><h4>The EDAC connectors</h4>
+<p><strong>Asked:</strong> The EDAC 56-pin and 38-pin connectors were on the earliest consoles (1973|6). Did WBS work with EDAC on the design?</p>
+<blockquote>
+<p>Often the idea was to take what was readily available from large, consistent manufacturers, then have them customize it for WBS, or we customized it for our needs.</p>
+</blockquote><h4>Hammond transformers</h4>
+<p><strong>Asked:</strong> Who was in charge of the transformer designs at Hammond? Why Hammond? Were the windings like the St. Ives transformers?</p>
+<blockquote>
+<p>Basically Dad was in charge of any and all designs. He oversaw ALL aspects; even when a team of designers had a project he would be there. Hammond are the best in the world; they could and would do anything for us. St. Ives did their thing and we did ours; that's why ours are much bigger. The original St. Ives transformers were military surplus, I believe. What was taken into consideration was the customer's needs: crosstalk, noise, oscillation, size.</p>
+</blockquote><h4>Over-engineered?</h4>
+<p><strong>Asked:</strong> Some call the products over-engineered. Is that why so many broadcasters invested in WBS?</p>
+<blockquote>
+<p>Especially compared to today's products (especially 99% of the 500-series modules). They were an investment and built to last.</p>
+</blockquote><h4>Crosstalk and the main focus</h4>
+<p><strong>Asked:</strong> When designing a module or console, was the main focus crosstalk?</p>
+<blockquote>
+<p>Not really. It was a consideration, but that was solved early on. The main focus was exceeding the customer's requirements, anticipating their real-world needs and future needs, and delivering it when they needed it.</p>
+</blockquote><h4>Faceplates</h4>
+<p><strong>Asked:</strong> Were the faceplates painted, etched and then varnished? What was the varnish?</p>
+<blockquote>
+<p>The early ones were engraved on a lovely old pantograph machine. Later they were silk-screened. The varnish was a clear coat like the one used on automobiles; not certain of the maker, but I believe an epoxy variant.</p>
+</blockquote><h4>Cleaning faders, pots and switches</h4>
+<p><strong>Asked:</strong> What is the best way to clean the switches, faders and pots? Can the pots be opened?</p>
+<blockquote>
+<p>For the faders I used Windex. Cleaning pots and switches is an entire essay. There is never a reason to open a pot. Clarostats cannot be opened, Bourns cannot be opened; the Allen-Bradley ones can be opened and taken apart. If you use any cleaner make certain you remove ALL of it: it can lift the carbon (cermet) from the elements if you are not careful.</p>
+</blockquote><h4>Custom pots</h4>
+<p><strong>Asked:</strong> A lot of custom pots were used; are there any new old stock left?</p>
+<blockquote>
+<p>They were all custom. Clarostat still holds the numbers; they can be purchased.</p>
+</blockquote><h4>Designing the L series</h4>
+<p><strong>Asked:</strong> How much prototyping and design went into the L series modules?</p>
+<blockquote>
+<p>TONNES. It had to meet the customer's specifications and my father's vision at the same time (believe me, that ain't easy!).</p>
+</blockquote><h4>Lamps and capacitors in stock</h4>
+<p><strong>Asked:</strong> The 387 bulbs and 22 µF 25 V capacitors: what was it like keeping that inventory?</p>
+<blockquote>
+<p>About 4 boxes. Whenever a run of Pendar modules with switches was called for, the bulbs were ordered at the same time. I believe WBS was solely responsible for keeping a few companies in business.</p>
+</blockquote></details><!-- /rumblings -->
 <h2>Connections and circuit (ideal SPICE model)</h2>
 <p><em>Drawn live from its RTO-144 connections: run the generator, turn the gain, watch the VU. Open the netlist to see how the model is built.</em></p>
 <div class="wbs-conn"><div class="wbs-face"><div class="wbs-live" data-m="M402B" data-n="Effects Equalizer" data-cat="FILTERS"></div><a class="wbs-panel-a" href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M402B-Effects-Equalizer/MECHANICAL/M402B%20-%20front%20panel.svg"><img class="wbs-panel" src="MECHANICAL/M402B%20-%20front%20panel.svg" alt="M402B front panel" data-f="Modules/FILTERS/M402B/MECHANICAL/M402B - front panel.svg" loading="lazy" onerror="wbsOff(this)"></a></div><div class="wbs-main"><div class="wbs-spice"></div><script type="application/json" class="wbs-spice-data">{"code":"M402B","title":"Effects Equalizer","rto":{"code":"M402B","series":"S400","type":"EQUALIZER","row_count":22,"impedance":{"line_in":600,"out":600},"note":"SAME AS 404A Filter - Jumper Input for 600\u03a9","audio":[{"port":"A1","signal":"EQ IN LEFT","dir":"in","pos":"5","neg":"8","pad_pos":"5.A.1.P","pad_neg":null},{"port":"A2","signal":"EQ OUT LEFT","dir":"out","pos":"13","neg":"14","pad_pos":"13.A.2.P","pad_neg":"14.A.2.N"},{"port":"A3","signal":"EQ IN RIGHT","dir":"in","pos":"5","neg":"6","pad_pos":"5.A.3.P","pad_neg":"6.A.3.N"},{"port":"A4","signal":"EQ OUT RIGHT","dir":"out","pos":"13","neg":"14","pad_pos":"13.A.4.P","pad_neg":"14.A.4.N"}],"bus_out":[],"bus_in":[],"power":[{"rail":"VCC-AUDIO","style":"OLD","volts":48,"max_a":0.1,"supply":"22","ground":"18","link":null},{"rail":"VCC-LAMP","style":"OLD","volts":24,"max_a":0.1,"supply":"20","ground":"19","link":null}],"jumpers":[{"function":"600\u03a9 Input","designation":"JMP.6.7","from":"6","to":"7"},{"function":"OUtput 2","designation":"JMP.15.16 = 300\u03a9->620\u03a9->300\u03a9","from":"15","to":"16"}],"logic":[]},"parts":[{"item":"60-7","title":"60-7 / INPUT TRANSFORMER","label":"60-7 60-7 / INPUT TRANSFORMER","href":"Transformers.html#60-7","note":"Input transformers (60-n)"}],"parents":[{"label":"M648","href":"M648.html","note":"on 27 drawings with it: Power Supply"},{"label":"M404A","href":"M404A.html","note":"on 27 drawings with it: Hi/Lo Pass Filter"},{"label":"M524","href":"M524.html","note":"on 27 drawings with it: 24 Volt dc Dual Lamp/Rel"},{"label":"M412","href":"M412.html","note":"on 27 drawings with it: Multi-frequency Oscilato"},{"label":"M628","href":"M628.html","note":"on 27 drawings with it: Intercom Power Supply"},{"label":"M600","href":"M600.html","note":"on 27 drawings with it: Universal Amplifier"},{"label":"M701","href":"M701.html","note":"on 27 drawings with it: Intercom Input Amplifier"},{"label":"M610","href":"M610.html","note":"on 27 drawings with it: 10 Watt Monitor Amplifie"}]}</script></div></div>

@@ -20,6 +20,8 @@ Ward-Beck Systems M402B, 1970|3. Wiki page: [M402B on WBSps.ca](https://wardbeck
 
 **For sale:** [5 listings](LISTINGS/README.md) seen on eBay, Reverb and Facebook Marketplace: pictures at full size, price, place and date.
 
+**Rumblings from the factory:** [12 answers](RUMBLINGS.md) from the Beck family: how it was made, bought and looked after.
+
 <!-- /module data -->
 
 ## Photos
