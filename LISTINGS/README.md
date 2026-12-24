@@ -41,7 +41,7 @@ _and 1 more in [M402B+M441M - Effects Equalizer - 63687752](<M402B - 63687752/>)
 
 ## M402B+M402C+M441 - Effects Equalizer - 40436551
 
-**SOLD** · $908.76 · 2021|54-10-24 · Sainte-Ursule, Canada · [details](<M402B - 40436551/item.md>)
+**SOLD** · $908.57 · 2021|54-10-23 · Sainte-Ursule, Canada · [details](<M402B - 40436551/item.md>)
 
 <a href="M402B%20-%2040436551/40436551%20-%2001.jpg"><img src="M402B%20-%2040436551/40436551%20-%2001.jpg" width="200" alt="M402B+M402C+M441 - Effects Equalizer - 40436551 - 01.jpg"></a>
 <a href="M402B%20-%2040436551/40436551%20-%2002.jpg"><img src="M402B%20-%2040436551/40436551%20-%2002.jpg" width="200" alt="M402B+M402C+M441 - Effects Equalizer - 40436551 - 02.jpg"></a>
