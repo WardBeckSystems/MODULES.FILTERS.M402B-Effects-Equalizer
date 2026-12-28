@@ -8,6 +8,11 @@ XTM's FILTERS rack.
 
 **Download** the VST3 / CLAP for Windows, macOS and Linux from this repo's [releases](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/releases/latest). All Ward-Beck plugins: [Ward-Beck Plugin Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#plugins).
 
+**Check-in with the Audio Tap** (builds after release 26.12.22). Each running instance (VST3, CLAP or standalone)
+tells a Ward-Beck Audio Tap on the same computer that it is there, so the Tap can list it: every 30 seconds it posts
+an instance id, the module (M402B, EFFECTS EQUALIZER), the host program's name, the format and the version to
+`http://127.0.0.1:8467/api/daw`. The post goes to this computer only; with no Tap running it fails and is ignored.
+
 | Section | Frequency | Gain (as printed: `+ 0 −`) |
 |---|---|---|
 | HF | high shelf, 5 kHz turnover | boost 10 8 6 4 2 · 0 · cut 3 6 9 12 15 dB |

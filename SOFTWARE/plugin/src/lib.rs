@@ -85,11 +85,13 @@ mod plugin {
     pub struct Plugin {
         params: Arc<Params402B>,
         dsp: M402B,
+        /// The check-in with the Audio Tap on this computer (None until the host first initialises the plug-in).
+        check_in: Option<wbs_panel::CheckIn>,
     }
 
     impl Default for Plugin {
         fn default() -> Self {
-            Plugin { params: Arc::new(Params402B::default()), dsp: M402B::new(48000.0) }
+            Plugin { params: Arc::new(Params402B::default()), dsp: M402B::new(48000.0), check_in: None }
         }
     }
 
@@ -112,8 +114,13 @@ mod plugin {
         fn editor(&mut self, _e: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
             crate::editor::create(self.params.clone())
         }
-        fn initialize(&mut self, _l: &AudioIOLayout, c: &BufferConfig, _x: &mut impl InitContext<Self>) -> bool {
-            self.dsp.set_sample_rate(c.sample_rate);
+        fn initialize(&mut self, _layout: &AudioIOLayout, configuration: &BufferConfig, context: &mut impl InitContext<Self>) -> bool {
+            // once for each instance: a plug-in running in a DAW (Digital Audio Workstation) checks in with the local
+            // Audio Tap, so that the Tap can list it (the posts run on their own thread, never the audio thread)
+            if self.check_in.is_none() {
+                self.check_in = Some(wbs_panel::CheckIn::start("M402B", "Effects Equalizer", wbs_panel::format_of(context.plugin_api()), Self::VERSION));
+            }
+            self.dsp.set_sample_rate(configuration.sample_rate);
             true
         }
         fn reset(&mut self) {
