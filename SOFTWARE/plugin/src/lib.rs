@@ -30,47 +30,47 @@ mod plugin {
     }
 
     #[derive(Params)]
-    pub struct Params402B {
+    pub struct M402BParameters {
         #[persist = "editor-state"]
         pub editor_state: Arc<wbs_panel::nih_plug_egui::EguiState>,
         #[id = "hf"]
-        pub hf: IntParam,
+        pub high: IntParam,
         #[id = "pres"]
-        pub pres: IntParam,
+        pub presence: IntParam,
         #[id = "pres_f"]
-        pub pres_f: IntParam,
+        pub presence_frequency: IntParam,
         #[id = "lf"]
-        pub lf: IntParam,
+        pub low: IntParam,
         #[id = "lf_f"]
-        pub lf_f: IntParam,
+        pub low_frequency: IntParam,
         #[id = "lf_cut"]
-        pub lf_cut: BoolParam,
+        pub low_cut: BoolParam,
     }
 
-    impl Default for Params402B {
+    impl Default for M402BParameters {
         fn default() -> Self {
             let defaults = Settings::default();
-            Params402B {
+            M402BParameters {
                 editor_state: crate::editor::default_state(),
-                hf: switch("HF", defaults.hf, 10, Arc::new(|position| decibels_text(HF_LF_DB[position.clamp(0, 10) as usize]))),
-                pres: switch("PRES", defaults.pres, 10, Arc::new(|position| decibels_text(PRES_DB[position.clamp(0, 10) as usize]))),
-                pres_f: switch("PRES FREQ", defaults.pres_f, 4, Arc::new(|position| hertz_text(PRES_HZ[position.clamp(0, 4) as usize]))),
-                lf: switch("LF", defaults.lf, 10, Arc::new(|position| decibels_text(HF_LF_DB[position.clamp(0, 10) as usize]))),
-                lf_f: switch("LF FREQ", defaults.lf_f, 4, Arc::new(|position| if position >= 4 { "OFF".into() } else { hertz_text(LF_HZ[position.max(0) as usize]) })),
-                lf_cut: BoolParam::new("LF CUT", defaults.lf_cut),
+                high: switch("HF", defaults.hf, 10, Arc::new(|position| decibels_text(HF_LF_DB[position.clamp(0, 10) as usize]))),
+                presence: switch("PRES", defaults.pres, 10, Arc::new(|position| decibels_text(PRES_DB[position.clamp(0, 10) as usize]))),
+                presence_frequency: switch("PRES FREQ", defaults.pres_f, 4, Arc::new(|position| hertz_text(PRES_HZ[position.clamp(0, 4) as usize]))),
+                low: switch("LF", defaults.lf, 10, Arc::new(|position| decibels_text(HF_LF_DB[position.clamp(0, 10) as usize]))),
+                low_frequency: switch("LF FREQ", defaults.lf_f, 4, Arc::new(|position| if position >= 4 { "OFF".into() } else { hertz_text(LF_HZ[position.max(0) as usize]) })),
+                low_cut: BoolParam::new("LF CUT", defaults.lf_cut),
             }
         }
     }
 
-    impl Params402B {
+    impl M402BParameters {
         pub fn settings(&self) -> Settings {
             Settings {
-                hf: self.hf.value() as usize,
-                pres: self.pres.value() as usize,
-                pres_f: self.pres_f.value() as usize,
-                lf: self.lf.value() as usize,
-                lf_f: self.lf_f.value() as usize,
-                lf_cut: self.lf_cut.value(),
+                hf: self.high.value() as usize,
+                pres: self.presence.value() as usize,
+                pres_f: self.presence_frequency.value() as usize,
+                lf: self.low.value() as usize,
+                lf_f: self.low_frequency.value() as usize,
+                lf_cut: self.low_cut.value(),
             }
         }
 
@@ -98,7 +98,7 @@ mod plugin {
     }
 
     pub struct Plugin {
-        params: Arc<Params402B>,
+        params: Arc<M402BParameters>,
         dsp: M402B,
         /// The check-in with the Audio Tap on this computer (None until the host first initialises the plug-in).
         check_in: Option<Box<dyn Send>>,
@@ -107,7 +107,7 @@ mod plugin {
 
     impl Default for Plugin {
         fn default() -> Self {
-            Plugin { params: Arc::new(Params402B::default()), dsp: M402B::new(48000.0), check_in: None, start_check_in }
+            Plugin { params: Arc::new(M402BParameters::default()), dsp: M402B::new(48000.0), check_in: None, start_check_in }
         }
     }
 
@@ -169,20 +169,23 @@ mod plugin {
 
         #[test]
         fn settings_from_matches_settings() {
-            let parameters = Params402B::default();
+            let parameters = M402BParameters::default();
             let map = parameters.param_map();
             let value_of = |id: &str| {
                 let (_, pointer, _) = map.iter().find(|(name, _, _)| name == id).expect(id);
                 unsafe { pointer.unmodulated_plain_value() }
             };
-            assert_eq!(format!("{:?}", Params402B::settings_from(&value_of)), format!("{:?}", parameters.settings()));
+            assert_eq!(format!("{:?}", M402BParameters::settings_from(&value_of)), format!("{:?}", parameters.settings()));
         }
     }
 
     #[cfg(test)]
     mod check_in_tests {
         use super::*;
-        use std::cell::RefCell;
+        use std::cell::{Cell, RefCell};
+        use std::io::{Read, Write};
+        use std::net::TcpListener;
+        use std::time::{Duration, Instant};
 
         thread_local! {
             /// What the stand-in was told, in order. Each test has a thread, and so a list, of its own.
@@ -230,6 +233,71 @@ mod plugin {
             assert_eq!(heard(), [started.clone()]);
             drop(plugin);
             assert_eq!(heard(), [started, "stop".into()]);
+        }
+
+        thread_local! {
+            /// The port of the stand-in Tap of the test that runs on this thread.
+            static STAND_IN_TAP_PORT: Cell<u16> = const { Cell::new(0) };
+        }
+
+        /// The real check-in, sent to the stand-in Tap in place of the Tap a person may be using.
+        fn start_to_stand_in_tap(model: &str, name: &str, format: &str, version: &str) -> Box<dyn Send> {
+            Box::new(wbs_panel::CheckIn::start_to(STAND_IN_TAP_PORT.get(), model, name, format, version))
+        }
+
+        /// Takes the connections that wait at the stand-in Tap, for at most `patience` when none waits yet, and answers
+        /// each as the Tap does. Gives the requests.
+        fn requests_waiting(tap: &TcpListener, patience: Duration) -> Vec<String> {
+            let (deadline, mut requests) = (Instant::now() + patience, Vec::new());
+            loop {
+                match tap.accept() {
+                    Ok((mut stream, _)) => {
+                        stream.set_nonblocking(false).unwrap();
+                        stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+                        let (mut received, mut chunk) = (Vec::new(), [0u8; 1024]);
+                        while received.last() != Some(&b'}') {
+                            let length = stream.read(&mut chunk).unwrap();
+                            assert!(length > 0, "the check-in closed before its body ended");
+                            received.extend_from_slice(&chunk[..length]);
+                        }
+                        stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n").unwrap();
+                        requests.push(String::from_utf8(received).unwrap());
+                    }
+                    Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                        if !requests.is_empty() || Instant::now() >= deadline {
+                            return requests;
+                        }
+                        std::thread::sleep(Duration::from_millis(5));
+                    }
+                    Err(error) => panic!("the stand-in Tap could not accept: {error}"),
+                }
+            }
+        }
+
+        #[test]
+        fn checks_in_with_stand_in_tap_once_and_stops_at_removal() {
+            // end to end: the plug-in, the real check-in thread and its real request, with a listener on a port of this
+            // test's own standing where the Audio Tap stands
+            let tap = TcpListener::bind("127.0.0.1:0").unwrap();
+            tap.set_nonblocking(true).unwrap();
+            STAND_IN_TAP_PORT.set(tap.local_addr().unwrap().port());
+            let mut plugin = Plugin { start_check_in: start_to_stand_in_tap, ..Plugin::default() };
+            for sample_rate in [44100.0, 48000.0, 96000.0] {
+                let configuration = BufferConfig { sample_rate, min_buffer_size: None, max_buffer_size: 512, process_mode: ProcessMode::Realtime };
+                assert!(nih_plug::prelude::Plugin::initialize(&mut plugin, &AudioIOLayout::const_default(), &configuration, &mut Host));
+            }
+            let requests = requests_waiting(&tap, Duration::from_secs(5));
+            assert_eq!(requests.len(), 1, "three starts by the host give one check-in: {requests:?}");
+            assert!(requests[0].starts_with("POST /api/daw HTTP/1.1\r\n"), "{requests:?}");
+            let version = format!("\"version\":\"{}\"", env!("CARGO_PKG_VERSION"));
+            for field in ["\"model\":\"M402B\"", "\"name\":\"EFFECTS EQUALIZER\"", "\"format\":\"CLAP\"", version.as_str()] {
+                assert!(requests[0].contains(field), "{field} is not in {requests:?}");
+            }
+            // removal stops the check-in: the drop waits for its thread, so nothing is on its way after it
+            let removal_started = Instant::now();
+            drop(plugin);
+            assert!(removal_started.elapsed() < Duration::from_secs(5), "removal waited for the 30-second check-in");
+            assert_eq!(requests_waiting(&tap, Duration::from_millis(50)), Vec::<String>::new(), "a check-in after removal");
         }
     }
 
