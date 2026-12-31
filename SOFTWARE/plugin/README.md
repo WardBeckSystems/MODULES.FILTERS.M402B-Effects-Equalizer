@@ -1,6 +1,6 @@
 # M402B Effects Equalizer: plugin
 
-Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow. Tests: [TEST.md](TEST.md).
 
 The Ward-Beck M402B Effects Equalizer (1970|3) as a **VST3 / CLAP plugin** with its front panel, as the DSP the
 **Ward-Beck Audio Tap** runs as an insert, and (through Ward-Beck-Plugin-Core `web-dsp`) as WebAssembly in the
@@ -27,7 +27,7 @@ transformer (WBS 60-7) adds a light, fixed rounding.
 ```bash
 cargo xtask bundle wbs-m402b --release
 cargo run --release --features standalone --bin wbs-m402b-standalone
-cargo test --no-default-features
+cargo test --locked --no-default-features    # the DSP's tests, as the release runs them (all tests: TEST.md)
 ```
 
 **Sources.** The panel from the layout drawing B 402-04-005 (Nov 1971, `MECHANICAL/`); the switch values and
