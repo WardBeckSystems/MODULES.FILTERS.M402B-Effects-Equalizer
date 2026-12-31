@@ -101,6 +101,13 @@ switch positions: `hf`, `pres`, `lf` (0 … 10, 5 = 0 dB), `pres_f` (0 … 4), `
 the dB and Hz each position means are reported read only. In the XTM, the third FILTERS rack holds four M402B, each
 beside an M404. The insert chain's on / off switches the whole module in or out.
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 ## Specifications
 
 | | |
@@ -112,7 +119,7 @@ beside an M404. The insert chain's on / off switches the whole module in or out.
 | Parameters | 6: HF, PRES, PRES FREQ, LF, LF FREQ, LF CUT (all stepped) |
 | Filters | second-order sections: high shelf, bell (Q 1), low shelf, 12 dB/octave high pass |
 | Window | 236 × 806 px |
-| Version | 26.12.7 |
+| Version | 26.12.30 |
 | IDs | CLAP `ca.ward-beck.m402b`; VST3 class `WBS-M402B-EffEQ1` |
 
 ## Troubleshooting
