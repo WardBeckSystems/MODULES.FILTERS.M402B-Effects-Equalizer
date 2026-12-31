@@ -24,12 +24,12 @@ impl Wiring for Wired<'_> {
     fn bind(&self, key: &str) -> Option<Bind> {
         let p = self.p;
         Some(match key {
-            "hf" => Bind::param(&p.hf),
-            "pres" => Bind::param(&p.pres),
-            "pres_f" => Bind::param(&p.pres_f),
-            "lf" => Bind::param(&p.lf),
-            "lf_f" => Bind::param(&p.lf_f),
-            "lf_cut" => Bind::param(&p.lf_cut),
+            "hf" => Bind::parameter(&p.hf),
+            "pres" => Bind::parameter(&p.pres),
+            "pres_f" => Bind::parameter(&p.pres_f),
+            "lf" => Bind::parameter(&p.lf),
+            "lf_f" => Bind::parameter(&p.lf_f),
+            "lf_cut" => Bind::parameter(&p.lf_cut),
             _ => return None,
         })
     }
